@@ -74,7 +74,12 @@ export default function MapScreen() {
   const recenter = async () => {
     await locate();
     const o = useLocationStore.getState().origin;
-    mapRef.current?.recenter({ latitude: o.lat, longitude: o.lng, latitudeDelta: DELTA, longitudeDelta: DELTA });
+    mapRef.current?.recenter({
+      latitude: o.lat,
+      longitude: o.lng,
+      latitudeDelta: DELTA,
+      longitudeDelta: DELTA,
+    });
   };
 
   return (

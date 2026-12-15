@@ -20,7 +20,12 @@ export function MapListingCard({ listing, width }: { listing: ListingCard; width
       accessibilityRole="button"
       onPress={() => router.push(`/listing/${listing.id}`)}
       style={({ pressed }) => [styles.card, { width }, pressed && { opacity: 0.92 }]}>
-      <ListingImage path={listing.cover_path} propertyType={listing.property_type} style={styles.image} iconSize={28} />
+      <ListingImage
+        path={listing.cover_path}
+        propertyType={listing.property_type}
+        style={styles.image}
+        iconSize={28}
+      />
       <View style={styles.body}>
         {showsVerifiedBadge(listing) ? <VerifiedBadge label={t('common.verified')} /> : null}
         <Text variant="bodyStrong" numberOfLines={2}>

@@ -48,7 +48,10 @@ export const ListingsMap = forwardRef<ListingsMapHandle, ListingsMapProps>(funct
           <Pressable
             key={l.id}
             onPress={() => onSelect(l.id)}
-            style={[styles.pin, { left: pos.left - 30, top: pos.top - 15, zIndex: l.id === selectedId ? 10 : 1 }]}>
+            style={[
+              styles.pin,
+              { left: pos.left - 30, top: pos.top - 15, zIndex: l.id === selectedId ? 10 : 1 },
+            ]}>
             <PricePin listing={l} selected={l.id === selectedId} lang={lang} />
           </Pressable>
         );

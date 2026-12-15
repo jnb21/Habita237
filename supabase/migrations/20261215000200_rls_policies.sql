@@ -76,8 +76,18 @@ create policy "read own reports" on public.reports for select to authenticated
   using (reporter_id = (select auth.uid()) or public.is_admin());
 
 -- Verification requests: users submit for themselves; admins review through review_verification().
+-- Documents must sit in the requester's own storage folder ("<uid>/…"), so nobody can
+-- point the admins at someone else's files.
 create policy "submit own verification" on public.verification_requests for insert to authenticated
-  with check (user_id = (select auth.uid()) and status = 'pending' and reviewer_id is null);
+  with check (
+    user_id = (select auth.uid())
+    and status = 'pending'
+    and reviewer_id is null
+    and not exists (
+      select 1 from unnest(document_paths) as p(path)
+      where p.path not like (select auth.uid())::text || '/%'
+    )
+  );
 create policy "read own verification" on public.verification_requests for select to authenticated
   using (user_id = (select auth.uid()) or public.is_admin());
 
@@ -87,6 +97,10 @@ create policy "submit hotel claim" on public.hotel_claims for insert to authenti
     claimant_id = (select auth.uid())
     and status = 'pending'
     and reviewer_id is null
+    and not exists (
+      select 1 from unnest(document_paths) as p(path)
+      where p.path not like (select auth.uid())::text || '/%'
+    )
     and exists (select 1 from public.listings l where l.id = listing_id and l.is_curated)
   );
 create policy "read own hotel claims" on public.hotel_claims for select to authenticated

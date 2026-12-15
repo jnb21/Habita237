@@ -8,7 +8,11 @@ import { colors } from '@/theme';
 function tabIcon(name: IconName, focusedName: IconName) {
   // eslint-disable-next-line react/display-name
   return ({ focused, color }: { focused: boolean; color: unknown }) => (
-    <Icon name={focused ? focusedName : name} size={24} color={typeof color === 'string' ? color : colors.text} />
+    <Icon
+      name={focused ? focusedName : name}
+      size={24}
+      color={typeof color === 'string' ? color : colors.text}
+    />
   );
 }
 
@@ -27,15 +31,27 @@ export default function TabsLayout() {
       }}>
       <Tabs.Screen
         name="index"
-        options={{ title: t('tabs.home'), tabBarIcon: tabIcon('home-outline', 'home'), tabBarButtonTestID: 'tab-home' }}
+        options={{
+          title: t('tabs.home'),
+          tabBarIcon: tabIcon('home-outline', 'home'),
+          tabBarButtonTestID: 'tab-home',
+        }}
       />
       <Tabs.Screen
         name="map"
-        options={{ title: t('tabs.map'), tabBarIcon: tabIcon('map-outline', 'map'), tabBarButtonTestID: 'tab-map' }}
+        options={{
+          title: t('tabs.map'),
+          tabBarIcon: tabIcon('map-outline', 'map'),
+          tabBarButtonTestID: 'tab-map',
+        }}
       />
       <Tabs.Screen
         name="saved"
-        options={{ title: t('tabs.saved'), tabBarIcon: tabIcon('heart-outline', 'heart'), tabBarButtonTestID: 'tab-saved' }}
+        options={{
+          title: t('tabs.saved'),
+          tabBarIcon: tabIcon('heart-outline', 'heart'),
+          tabBarButtonTestID: 'tab-saved',
+        }}
       />
       <Tabs.Screen
         name="messages"

@@ -43,7 +43,11 @@ export default function AccountScreen() {
           <View style={styles.guest}>
             <Text variant="heading">{t('account.guestTitle')}</Text>
             <Text muted>{t('account.guestMessage')}</Text>
-            <Button testID="account-sign-in" title={t('common.signIn')} onPress={() => router.push('/sign-in')} />
+            <Button
+              testID="account-sign-in"
+              title={t('common.signIn')}
+              onPress={() => router.push('/sign-in')}
+            />
           </View>
         ) : profile ? (
           <View style={styles.profile}>
@@ -61,7 +65,9 @@ export default function AccountScreen() {
               ) : null}
               <View style={styles.badges}>
                 <Badge label={t(`accountType.${profile.account_type}`)} />
-                {profile.verification_status === 'verified' ? <VerifiedBadge label={t('common.verified')} /> : null}
+                {profile.verification_status === 'verified' ? (
+                  <VerifiedBadge label={t('common.verified')} />
+                ) : null}
               </View>
             </View>
           </View>
@@ -71,8 +77,17 @@ export default function AccountScreen() {
           <View style={styles.group}>
             {isPublisher ? (
               <>
-                <Row icon="add-circle-outline" label={t('account.publish')} onPress={() => router.push('/publish')} testID="row-publish" />
-                <Row icon="albums-outline" label={t('account.myListings')} onPress={() => router.push('/my-listings')} />
+                <Row
+                  icon="add-circle-outline"
+                  label={t('account.publish')}
+                  onPress={() => router.push('/publish')}
+                  testID="row-publish"
+                />
+                <Row
+                  icon="albums-outline"
+                  label={t('account.myListings')}
+                  onPress={() => router.push('/my-listings')}
+                />
                 <Row
                   icon="shield-checkmark-outline"
                   label={
@@ -88,10 +103,24 @@ export default function AccountScreen() {
                 />
               </>
             ) : (
-              <Row icon="home-outline" label={t('account.becomePublisher')} onPress={() => router.push('/edit-profile')} />
+              <Row
+                icon="home-outline"
+                label={t('account.becomePublisher')}
+                onPress={() => router.push('/edit-profile')}
+              />
             )}
-            <Row icon="person-outline" label={t('account.editProfile')} onPress={() => router.push('/edit-profile')} />
-            {isAdmin ? <Row icon="construct-outline" label={t('account.admin')} onPress={() => router.push('/admin')} /> : null}
+            <Row
+              icon="person-outline"
+              label={t('account.editProfile')}
+              onPress={() => router.push('/edit-profile')}
+            />
+            {isAdmin ? (
+              <Row
+                icon="construct-outline"
+                label={t('account.admin')}
+                onPress={() => router.push('/admin')}
+              />
+            ) : null}
           </View>
         ) : null}
 
@@ -115,8 +144,16 @@ export default function AccountScreen() {
               ))}
             </View>
           </View>
-          <Row icon="document-text-outline" label={t('account.terms')} onPress={() => router.push('/legal/terms')} />
-          <Row icon="lock-closed-outline" label={t('account.privacy')} onPress={() => router.push('/legal/privacy')} />
+          <Row
+            icon="document-text-outline"
+            label={t('account.terms')}
+            onPress={() => router.push('/legal/terms')}
+          />
+          <Row
+            icon="lock-closed-outline"
+            label={t('account.privacy')}
+            onPress={() => router.push('/legal/privacy')}
+          />
         </View>
 
         {session ? (
@@ -180,7 +217,12 @@ const styles = StyleSheet.create({
   group: { borderRadius: radius.lg, backgroundColor: colors.surface, paddingHorizontal: spacing.lg },
   row: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, paddingVertical: spacing.lg },
   flex: { flex: 1 },
-  segment: { flexDirection: 'row', backgroundColor: colors.surfaceStrong, borderRadius: radius.pill, padding: 3 },
+  segment: {
+    flexDirection: 'row',
+    backgroundColor: colors.surfaceStrong,
+    borderRadius: radius.pill,
+    padding: 3,
+  },
   segmentItem: { paddingHorizontal: spacing.md, paddingVertical: 5, borderRadius: radius.pill },
   segmentActive: { backgroundColor: colors.text },
 });

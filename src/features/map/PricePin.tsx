@@ -7,7 +7,15 @@ import { colors, shadow } from '@/theme';
 import type { ListingCard } from '@/features/listings/types';
 import { primaryPrice } from '@/features/listings/types';
 
-export function PricePin({ listing, selected, lang }: { listing: ListingCard; selected: boolean; lang: 'fr' | 'en' }) {
+export function PricePin({
+  listing,
+  selected,
+  lang,
+}: {
+  listing: ListingCard;
+  selected: boolean;
+  lang: 'fr' | 'en';
+}) {
   const price = primaryPrice(listing);
   const label = price ? formatCompactXAF(price.amount, lang) : '•';
   return (

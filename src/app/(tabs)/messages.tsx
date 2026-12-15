@@ -47,13 +47,20 @@ export default function MessagesScreen() {
               testID={`conversation-${item.id}`}
               style={({ pressed }) => [styles.row, pressed && { backgroundColor: colors.surface }]}
               onPress={() => router.push(`/chat/${item.id}`)}>
-              <ListingImage path={item.cover_path} propertyType="apartment" style={styles.thumb} iconSize={22} />
+              <ListingImage
+                path={item.cover_path}
+                propertyType="apartment"
+                style={styles.thumb}
+                iconSize={22}
+              />
               <View style={styles.body}>
                 <View style={styles.line}>
                   <Text variant="bodyStrong" numberOfLines={1} style={styles.flex}>
                     {item.other_business_name || item.other_name || '—'}
                   </Text>
-                  {item.other_verified ? <Icon name="shield-checkmark" size={14} color={colors.brand} /> : null}
+                  {item.other_verified ? (
+                    <Icon name="shield-checkmark" size={14} color={colors.brand} />
+                  ) : null}
                   <Text variant="small" muted>
                     {formatRelativeTime(item.last_message_at ?? item.created_at, lang)}
                   </Text>

@@ -50,7 +50,9 @@ export default function OnboardingScreen() {
     <Screen
       scroll
       edges={['top', 'bottom']}
-      footer={<Button testID="finish-onboarding" title={t('onboarding.finish')} onPress={submit} loading={saving} />}>
+      footer={
+        <Button testID="finish-onboarding" title={t('onboarding.finish')} onPress={submit} loading={saving} />
+      }>
       <Text variant="title" style={styles.title}>
         {t('onboarding.title')}
       </Text>
@@ -69,7 +71,12 @@ export default function OnboardingScreen() {
         <AccountTypePicker value={type} onChange={setType} />
       </View>
       {needsBusiness ? (
-        <Input label={t('onboarding.businessName')} value={business} onChangeText={setBusiness} error={errors.business} />
+        <Input
+          label={t('onboarding.businessName')}
+          value={business}
+          onChangeText={setBusiness}
+          error={errors.business}
+        />
       ) : null}
       {type !== 'seeker' ? (
         <Input

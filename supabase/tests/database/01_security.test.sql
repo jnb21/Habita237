@@ -2,7 +2,7 @@
 -- Uses the demo users from supabase/seed.sql:
 --   ...0001 admin, ...0002 Marie (verified agency), ...0003 Paul (seeker), ...0004 Jean (owner)
 begin;
-select plan(26);
+select plan(29);
 
 -- ---------------------------------------------------------------------------
 -- Visitors (anon)
@@ -70,6 +70,14 @@ select is((select count(*)::int from public.messages where conversation_id = '00
 select throws_ok($$ insert into public.messages (conversation_id, body)
     values ('00000000-0000-4000-b000-000000000001', 'spam') $$,
   '42501', null, 'outsiders cannot post into a conversation');
+select throws_ok($$ insert into public.verification_requests (account_type, document_paths)
+    values ('owner', array['00000000-0000-4000-a000-000000000002/verification/id.jpg']) $$,
+  '42501', null, 'verification documents must be in your own folder');
+select lives_ok($$ insert into public.verification_requests (account_type, document_paths)
+    values ('owner', array['00000000-0000-4000-a000-000000000004/verification/id.jpg']) $$,
+  'an owner can ask for verification with their own documents');
+select is((select verification_status::text from public.profiles where id = '00000000-0000-4000-a000-000000000004'),
+  'pending', 'asking for verification marks the profile as pending');
 
 -- ---------------------------------------------------------------------------
 -- Marie, a verified agency

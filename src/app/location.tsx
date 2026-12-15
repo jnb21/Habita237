@@ -76,7 +76,13 @@ const styles = StyleSheet.create({
   list: { backgroundColor: colors.background },
   header: { padding: spacing.lg, paddingBottom: 0, gap: spacing.sm },
   title: { marginTop: spacing.lg },
-  row: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, paddingVertical: spacing.md, paddingHorizontal: spacing.lg },
+  row: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.md,
+    paddingVertical: spacing.md,
+    paddingHorizontal: spacing.lg,
+  },
   icon: {
     width: 40,
     height: 40,

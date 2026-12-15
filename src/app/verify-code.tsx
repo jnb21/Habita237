@@ -49,7 +49,17 @@ export default function VerifyCodeScreen() {
   };
 
   return (
-    <Screen edges={['bottom']} footer={<Button testID="verify-code" title={t('auth.verify')} onPress={() => verify()} loading={loading} disabled={code.length !== 6} />}>
+    <Screen
+      edges={['bottom']}
+      footer={
+        <Button
+          testID="verify-code"
+          title={t('auth.verify')}
+          onPress={() => verify()}
+          loading={loading}
+          disabled={code.length !== 6}
+        />
+      }>
       <View style={styles.head}>
         <Text variant="title">{t('auth.codeTitle')}</Text>
         <Text muted>{t('auth.codeSentTo', { phone: phone ? formatCameroonPhone(phone) : '' })}</Text>

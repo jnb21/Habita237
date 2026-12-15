@@ -91,7 +91,11 @@ export default function HomeScreen() {
         <SearchBarButton />
       </View>
       {!isConfigured ? (
-        <EmptyState icon="construct-outline" title={t('common.appName')} message={t('errors.notConfigured')} />
+        <EmptyState
+          icon="construct-outline"
+          title={t('common.appName')}
+          message={t('errors.notConfigured')}
+        />
       ) : (
         <FlatList
           testID="home-feed"
@@ -126,7 +130,9 @@ export default function HomeScreen() {
             )
           }
           ListFooterComponent={
-            feed.isFetchingNextPage ? <ActivityIndicator style={styles.footer} color={colors.brand} /> : undefined
+            feed.isFetchingNextPage ? (
+              <ActivityIndicator style={styles.footer} color={colors.brand} />
+            ) : undefined
           }
           onEndReached={() => feed.hasNextPage && !feed.isFetchingNextPage && feed.fetchNextPage()}
           onEndReachedThreshold={0.6}
@@ -156,7 +162,12 @@ export default function HomeScreen() {
 
 const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: colors.background },
-  topBar: { paddingHorizontal: spacing.lg, paddingTop: spacing.sm, paddingBottom: spacing.md, gap: spacing.md },
+  topBar: {
+    paddingHorizontal: spacing.lg,
+    paddingTop: spacing.sm,
+    paddingBottom: spacing.md,
+    gap: spacing.md,
+  },
   headerContent: { gap: spacing.xl, paddingBottom: spacing.md },
   sections: { gap: spacing.xxl, paddingTop: spacing.xs },
   list: { paddingBottom: spacing.xxxl },

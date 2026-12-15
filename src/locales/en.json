@@ -404,7 +404,8 @@
     "hotelPhone": "Hotel public phone",
     "hotelWhatsapp": "Hotel WhatsApp (optional)",
     "hotelAdded": "Hotel added",
-    "listingLink": "View listing"
+    "listingLink": "View listing",
+    "importNote": "To add many hotels at once, use the CSV import script (see the README)."
   },
   "languages": {
     "fr": "Français",

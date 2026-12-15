@@ -35,7 +35,12 @@ export function ListingCarousel({
 
   return (
     <View style={styles.section}>
-      <SectionHeader title={title} subtitle={subtitle} actionLabel={onSeeAll ? seeAllLabel : undefined} onAction={onSeeAll} />
+      <SectionHeader
+        title={title}
+        subtitle={subtitle}
+        actionLabel={onSeeAll ? seeAllLabel : undefined}
+        onAction={onSeeAll}
+      />
       {isPending ? (
         <View style={styles.skeletonRow}>
           <ListingCardSkeleton layout="carousel" />

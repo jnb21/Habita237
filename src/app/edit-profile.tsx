@@ -47,14 +47,22 @@ export default function EditProfileScreen() {
   };
 
   return (
-    <Screen scroll edges={['bottom']} footer={<Button title={t('common.save')} onPress={save} loading={saving} />}>
+    <Screen
+      scroll
+      edges={['bottom']}
+      footer={<Button title={t('common.save')} onPress={save} loading={saving} />}>
       <Input label={t('onboarding.nameLabel')} value={name} onChangeText={setName} error={errors.name} />
       <View style={styles.section}>
         <Text variant="subheading">{t('account.accountTypeLabel')}</Text>
         <AccountTypePicker value={type} onChange={setType} />
       </View>
       {needsBusiness ? (
-        <Input label={t('onboarding.businessName')} value={business} onChangeText={setBusiness} error={errors.business} />
+        <Input
+          label={t('onboarding.businessName')}
+          value={business}
+          onChangeText={setBusiness}
+          error={errors.business}
+        />
       ) : null}
       <Input
         label={t('onboarding.whatsappLabel')}

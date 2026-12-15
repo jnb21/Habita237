@@ -66,19 +66,37 @@ export default function FiltersScreen() {
       <View style={styles.section}>
         <Text variant="subheading">{t('filters.price')}</Text>
         <View style={styles.wrap}>
-          <Chip label={t('filters.perNight')} icon="moon-outline" selected={f.priceMode === 'night'}
-            onPress={() => patch({ priceMode: f.priceMode === 'night' ? null : 'night' })} />
-          <Chip label={t('filters.perMonth')} icon="calendar-outline" selected={f.priceMode === 'month'}
-            onPress={() => patch({ priceMode: f.priceMode === 'month' ? null : 'month' })} />
+          <Chip
+            label={t('filters.perNight')}
+            icon="moon-outline"
+            selected={f.priceMode === 'night'}
+            onPress={() => patch({ priceMode: f.priceMode === 'night' ? null : 'night' })}
+          />
+          <Chip
+            label={t('filters.perMonth')}
+            icon="calendar-outline"
+            selected={f.priceMode === 'month'}
+            onPress={() => patch({ priceMode: f.priceMode === 'month' ? null : 'month' })}
+          />
         </View>
         <View style={styles.row}>
           <View style={styles.flex}>
-            <Input label={t('filters.priceMin')} keyboardType="number-pad" placeholder="0"
-              value={f.priceMin?.toString() ?? ''} onChangeText={(v) => patch({ priceMin: toNumber(v) })} />
+            <Input
+              label={t('filters.priceMin')}
+              keyboardType="number-pad"
+              placeholder="0"
+              value={f.priceMin?.toString() ?? ''}
+              onChangeText={(v) => patch({ priceMin: toNumber(v) })}
+            />
           </View>
           <View style={styles.flex}>
-            <Input label={t('filters.priceMax')} keyboardType="number-pad" placeholder="∞"
-              value={f.priceMax?.toString() ?? ''} onChangeText={(v) => patch({ priceMax: toNumber(v) })} />
+            <Input
+              label={t('filters.priceMax')}
+              keyboardType="number-pad"
+              placeholder="∞"
+              value={f.priceMax?.toString() ?? ''}
+              onChangeText={(v) => patch({ priceMax: toNumber(v) })}
+            />
           </View>
         </View>
       </View>
@@ -87,7 +105,10 @@ export default function FiltersScreen() {
         <Text variant="subheading">{t('publish.propertyType')}</Text>
         <View style={styles.wrap}>
           {PROPERTY_TYPES.map((p) => (
-            <Chip key={p.value} label={t(`propertyType.${p.value}`)} icon={p.icon}
+            <Chip
+              key={p.value}
+              label={t(`propertyType.${p.value}`)}
+              icon={p.icon}
               selected={f.propertyTypes.includes(p.value)}
               onPress={() =>
                 patch({
@@ -95,7 +116,8 @@ export default function FiltersScreen() {
                     ? f.propertyTypes.filter((x) => x !== p.value)
                     : [...f.propertyTypes, p.value],
                 })
-              } />
+              }
+            />
           ))}
         </View>
       </View>
@@ -103,31 +125,49 @@ export default function FiltersScreen() {
       <View style={styles.section}>
         <Text variant="subheading">{t('filters.bedrooms')}</Text>
         <View style={styles.wrap}>
-          <Chip label={t('filters.bedroomsAny')} selected={f.bedroomsMin == null} onPress={() => patch({ bedroomsMin: null })} />
+          <Chip
+            label={t('filters.bedroomsAny')}
+            selected={f.bedroomsMin == null}
+            onPress={() => patch({ bedroomsMin: null })}
+          />
           {[1, 2, 3, 4].map((n) => (
-            <Chip key={n} label={t('filters.bedroomsMin', { count: n })} selected={f.bedroomsMin === n}
-              onPress={() => patch({ bedroomsMin: n })} />
+            <Chip
+              key={n}
+              label={t('filters.bedroomsMin', { count: n })}
+              selected={f.bedroomsMin === n}
+              onPress={() => patch({ bedroomsMin: n })}
+            />
           ))}
         </View>
       </View>
 
       <View style={styles.switchRow}>
         <Text variant="bodyStrong">{t('filters.furnished')}</Text>
-        <Switch value={f.furnished === true} onValueChange={(v) => patch({ furnished: v ? true : null })}
-          trackColor={{ true: colors.brand, false: colors.surfaceStrong }} />
+        <Switch
+          value={f.furnished === true}
+          onValueChange={(v) => patch({ furnished: v ? true : null })}
+          trackColor={{ true: colors.brand, false: colors.surfaceStrong }}
+        />
       </View>
       <View style={styles.switchRow}>
         <Text variant="bodyStrong">{t('filters.verifiedOnly')}</Text>
-        <Switch value={f.verifiedOnly} onValueChange={(v) => patch({ verifiedOnly: v })}
-          trackColor={{ true: colors.brand, false: colors.surfaceStrong }} />
+        <Switch
+          value={f.verifiedOnly}
+          onValueChange={(v) => patch({ verifiedOnly: v })}
+          trackColor={{ true: colors.brand, false: colors.surfaceStrong }}
+        />
       </View>
 
       <View style={styles.section}>
         <Text variant="subheading">{t('filters.sort')}</Text>
         <View style={styles.wrap}>
           {SORTS.map((s) => (
-            <Chip key={s.value} label={t(`filters.${s.key}`)} selected={(f.sort ?? 'distance') === s.value}
-              onPress={() => patch({ sort: s.value })} />
+            <Chip
+              key={s.value}
+              label={t(`filters.${s.key}`)}
+              selected={(f.sort ?? 'distance') === s.value}
+              onPress={() => patch({ sort: s.value })}
+            />
           ))}
         </View>
       </View>
@@ -141,5 +181,10 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', gap: spacing.md },
   flex: { flex: 1 },
   footer: { flexDirection: 'row', gap: spacing.md },
-  switchRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingVertical: spacing.xs },
+  switchRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingVertical: spacing.xs,
+  },
 });

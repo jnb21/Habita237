@@ -33,7 +33,12 @@ export default function ListingScreen() {
   if (isError || !listing) {
     return (
       <SafeAreaView style={styles.safe}>
-        <IconButton name="arrow-back" accessibilityLabel={t('common.back')} onPress={() => router.back()} style={styles.backInline} />
+        <IconButton
+          name="arrow-back"
+          accessibilityLabel={t('common.back')}
+          onPress={() => router.back()}
+          style={styles.backInline}
+        />
         <EmptyState
           icon="home-outline"
           title={t('listing.notFound')}
@@ -65,19 +70,33 @@ function ListingView({ listing }: { listing: ListingDetail }) {
     Share.share({
       message: t('listing.shareMessage', {
         title: listing.title,
-        price: price ? `${formatXAF(price.amount)} ${price.unit === 'night' ? t('common.perNight') : t('common.perMonth')}` : '',
+        price: price
+          ? `${formatXAF(price.amount)} ${price.unit === 'night' ? t('common.perNight') : t('common.perMonth')}`
+          : '',
       }),
     });
 
   return (
     <View style={styles.root}>
-      <ScrollView contentContainerStyle={{ paddingBottom: 120 + insets.bottom }} showsVerticalScrollIndicator={false}>
+      <ScrollView
+        contentContainerStyle={{ paddingBottom: 120 + insets.bottom }}
+        showsVerticalScrollIndicator={false}>
         <View>
           <PhotoGallery photos={listing.photos} propertyType={listing.property_type} height={320} />
           <View style={[styles.topActions, { top: insets.top + spacing.sm }]}>
-            <IconButton name="arrow-back" accessibilityLabel={t('common.back')} onPress={() => router.back()} floating />
+            <IconButton
+              name="arrow-back"
+              accessibilityLabel={t('common.back')}
+              onPress={() => router.back()}
+              floating
+            />
             <View style={styles.topRight}>
-              <IconButton name="share-outline" accessibilityLabel={t('common.share')} onPress={share} floating />
+              <IconButton
+                name="share-outline"
+                accessibilityLabel={t('common.share')}
+                onPress={share}
+                floating
+              />
               <HeartButton listingId={listing.id} size={40} />
             </View>
           </View>
@@ -86,7 +105,9 @@ function ListingView({ listing }: { listing: ListingDetail }) {
         <View style={styles.content}>
           <View style={styles.badges}>
             <Badge label={t(`propertyType.${listing.property_type}`)} tone="neutral" />
-            {listing.publisher.verified && !listing.is_curated ? <VerifiedBadge label={t('common.verified')} /> : null}
+            {listing.publisher.verified && !listing.is_curated ? (
+              <VerifiedBadge label={t('common.verified')} />
+            ) : null}
             {listing.furnished ? <Badge label={t('listing.furnished')} tone="accent" /> : null}
           </View>
           <Text variant="title">{listing.title}</Text>
@@ -113,7 +134,10 @@ function ListingView({ listing }: { listing: ListingDetail }) {
                 <Text variant="heading">{formatXAF(listing.price_month)}</Text>
                 <Text variant="small" muted>
                   {t('common.perMonth')} ·{' '}
-                  {listing.stay_types.filter((s) => s !== 'short').map((s) => t(`stayType.${s}`)).join(', ')}
+                  {listing.stay_types
+                    .filter((s) => s !== 'short')
+                    .map((s) => t(`stayType.${s}`))
+                    .join(', ')}
                 </Text>
               </View>
             ) : null}
@@ -123,13 +147,18 @@ function ListingView({ listing }: { listing: ListingDetail }) {
           <View style={styles.facts}>
             <Fact icon="bed-outline" label={t('listing.bedrooms', { count: listing.bedrooms })} />
             <Fact icon="water-outline" label={t('listing.bathrooms', { count: listing.bathrooms })} />
-            <Fact icon="cube-outline" label={listing.furnished ? t('listing.furnished') : t('listing.unfurnished')} />
+            <Fact
+              icon="cube-outline"
+              label={listing.furnished ? t('listing.furnished') : t('listing.unfurnished')}
+            />
             <Fact
               icon="calendar-outline"
               label={
                 listing.available_from && new Date(listing.available_from) > new Date()
                   ? t('listing.availableFrom', {
-                      date: new Date(listing.available_from).toLocaleDateString(lang === 'fr' ? 'fr-CM' : 'en-GB'),
+                      date: new Date(listing.available_from).toLocaleDateString(
+                        lang === 'fr' ? 'fr-CM' : 'en-GB',
+                      ),
                     })
                   : t('listing.availableNow')
               }
@@ -175,7 +204,9 @@ function ListingView({ listing }: { listing: ListingDetail }) {
                 {listing.amenities.map((a) => (
                   <View key={a} style={styles.amenity}>
                     <Icon name={AMENITY_ICON[a] ?? 'checkmark-circle-outline'} size={18} />
-                    <Text variant="small">{t(`amenities.${a}` as 'amenities.wifi', { defaultValue: a })}</Text>
+                    <Text variant="small">
+                      {t(`amenities.${a}` as 'amenities.wifi', { defaultValue: a })}
+                    </Text>
                   </View>
                 ))}
               </View>
@@ -294,7 +325,13 @@ const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: colors.background },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.background },
   backInline: { margin: spacing.lg },
-  topActions: { position: 'absolute', left: spacing.lg, right: spacing.lg, flexDirection: 'row', justifyContent: 'space-between' },
+  topActions: {
+    position: 'absolute',
+    left: spacing.lg,
+    right: spacing.lg,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+  },
   topRight: { flexDirection: 'row', gap: spacing.sm },
   content: { padding: spacing.lg, gap: spacing.lg },
   badges: { flexDirection: 'row', gap: spacing.xs, flexWrap: 'wrap' },
@@ -322,8 +359,20 @@ const styles = StyleSheet.create({
   section: { gap: spacing.md, paddingTop: spacing.sm },
   termRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   amenities: { flexDirection: 'row', flexWrap: 'wrap', rowGap: spacing.md },
-  amenity: { width: '50%', flexDirection: 'row', alignItems: 'center', gap: spacing.sm, paddingRight: spacing.sm },
-  report: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs, alignSelf: 'center', padding: spacing.sm },
+  amenity: {
+    width: '50%',
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.sm,
+    paddingRight: spacing.sm,
+  },
+  report: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.xs,
+    alignSelf: 'center',
+    padding: spacing.sm,
+  },
   bottomBar: {
     position: 'absolute',
     left: 0,

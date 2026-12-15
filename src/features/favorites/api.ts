@@ -15,7 +15,11 @@ export async function setFavorite(userId: string, listingId: string, saved: bool
     const { error } = await supabase.from('favorites').upsert({ user_id: userId, listing_id: listingId });
     if (error) throw error;
   } else {
-    const { error } = await supabase.from('favorites').delete().eq('user_id', userId).eq('listing_id', listingId);
+    const { error } = await supabase
+      .from('favorites')
+      .delete()
+      .eq('user_id', userId)
+      .eq('listing_id', listingId);
     if (error) throw error;
   }
 }

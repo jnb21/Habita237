@@ -1,0 +1,3 @@
+name,property_type,city,neighbourhood,address_hint,lat,lng,phone,whatsapp,price_night,description,amenities
+Hôtel Exemple du Wouri,hotel,Douala,Bonanjo,"Face à la place du Gouvernement, exemple",4.0435,9.6905,+237 690 00 02 01,,45000,"Ligne d'exemple : remplacez-la par un vrai hôtel, avec ses informations publiques.",wifi;ac;restaurant;parking;security
+Auberge Exemple Bastos,guesthouse,Yaoundé,Bastos,Exemple de repère,3.8920,11.5120,,690000202,20000,Ligne d'exemple.,wifi;hot_water;security

@@ -26,7 +26,8 @@ export const ListingsMap = forwardRef<ListingsMapHandle, ListingsMapProps>(funct
   }, [listings, selectedId, lang]);
 
   useImperativeHandle(ref, () => ({
-    focus: (lat, lng) => mapRef.current?.animateCamera({ center: { latitude: lat, longitude: lng } }, { duration: 350 }),
+    focus: (lat, lng) =>
+      mapRef.current?.animateCamera({ center: { latitude: lat, longitude: lng } }, { duration: 350 }),
     recenter: (region) => mapRef.current?.animateToRegion(region, 400),
   }));
 

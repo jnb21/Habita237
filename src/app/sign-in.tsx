@@ -44,7 +44,12 @@ export default function SignInScreen() {
         </View>
       }>
       <View style={styles.close}>
-        <IconButton name="close" accessibilityLabel={t('common.close')} onPress={() => router.back()} background={colors.surface} />
+        <IconButton
+          name="close"
+          accessibilityLabel={t('common.close')}
+          onPress={() => router.back()}
+          background={colors.surface}
+        />
       </View>
       <View style={styles.hero}>
         <View style={styles.logo}>
@@ -72,7 +77,12 @@ export default function SignInScreen() {
         returnKeyType="send"
         maxLength={13}
       />
-      <Button title={t('auth.browseWithout')} variant="ghost" onPress={() => router.back()} style={styles.browse} />
+      <Button
+        title={t('auth.browseWithout')}
+        variant="ghost"
+        onPress={() => router.back()}
+        style={styles.browse}
+      />
     </Screen>
   );
 }
