@@ -1,3 +1,4 @@
+/* eslint-disable import/no-named-as-default-member -- i18next's API is used through its default instance */
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { getLocales } from 'expo-localization';
 import i18n from 'i18next';

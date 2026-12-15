@@ -1,5 +1,6 @@
 import { Tabs } from 'expo-router/js-tabs';
 import { useTranslation } from 'react-i18next';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Icon, type IconName } from '@/components/ui';
 import { useUnreadCount } from '@/features/chat/hooks';
@@ -19,6 +20,7 @@ function tabIcon(name: IconName, focusedName: IconName) {
 export default function TabsLayout() {
   const { t } = useTranslation();
   const unread = useUnreadCount();
+  const insets = useSafeAreaInsets();
 
   return (
     <Tabs
@@ -26,8 +28,13 @@ export default function TabsLayout() {
         headerShown: false,
         tabBarActiveTintColor: colors.text,
         tabBarInactiveTintColor: colors.textSubtle,
-        tabBarLabelStyle: { fontSize: 11, fontWeight: '600' },
-        tabBarStyle: { borderTopColor: colors.border, backgroundColor: colors.background },
+        tabBarLabelStyle: { fontSize: 11, lineHeight: 14, fontWeight: '600' },
+        tabBarStyle: {
+          height: 58 + insets.bottom,
+          paddingTop: 4,
+          borderTopColor: colors.border,
+          backgroundColor: colors.background,
+        },
       }}>
       <Tabs.Screen
         name="index"

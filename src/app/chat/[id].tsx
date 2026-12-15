@@ -73,7 +73,12 @@ export default function ChatScreen() {
           accessibilityRole="button"
           onPress={() => router.push({ pathname: '/listing/[id]', params: { id: c.listing_id } })}
           style={styles.listingStrip}>
-          <ListingImage path={c.cover_path} propertyType="apartment" style={styles.thumb} iconSize={18} />
+          <ListingImage
+            path={c.cover_path}
+            propertyType={c.property_type}
+            style={styles.thumb}
+            iconSize={18}
+          />
           <View style={styles.flex}>
             <Text variant="caption" muted>
               {t('chat.openListing')}
@@ -248,5 +253,6 @@ const styles = StyleSheet.create({
     backgroundColor: colors.surface,
     color: colors.text,
     fontSize: 15,
+    outlineWidth: 0,
   },
 });

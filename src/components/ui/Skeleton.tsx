@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useState } from 'react';
 import { Animated, type DimensionValue, type ViewStyle } from 'react-native';
 
 import { colors, radius } from '@/theme';
@@ -14,7 +14,7 @@ export function Skeleton({
   rounded?: number;
   style?: ViewStyle;
 }) {
-  const opacity = useRef(new Animated.Value(0.6)).current;
+  const [opacity] = useState(() => new Animated.Value(0.6));
   useEffect(() => {
     const loop = Animated.loop(
       Animated.sequence([

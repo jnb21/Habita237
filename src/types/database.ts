@@ -627,6 +627,7 @@ export type Database = {
           other_id: string;
           other_name: string;
           other_verified: boolean;
+          property_type: Database['public']['Enums']['property_type'];
           unread: boolean;
         }[];
       };

@@ -145,7 +145,9 @@ function ListingView({ listing }: { listing: ListingDetail }) {
 
           {/* Key facts */}
           <View style={styles.facts}>
-            <Fact icon="bed-outline" label={t('listing.bedrooms', { count: listing.bedrooms })} />
+            {listing.bedrooms > 0 ? (
+              <Fact icon="bed-outline" label={t('listing.bedrooms', { count: listing.bedrooms })} />
+            ) : null}
             <Fact icon="water-outline" label={t('listing.bathrooms', { count: listing.bathrooms })} />
             <Fact
               icon="cube-outline"
@@ -258,7 +260,9 @@ function ListingView({ listing }: { listing: ListingDetail }) {
             <View style={styles.flex}>
               {price ? (
                 <>
-                  <Text variant="subheading">{formatXAF(price.amount)}</Text>
+                  <Text variant="bodyStrong" numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8}>
+                    {formatXAF(price.amount)}
+                  </Text>
                   <Text variant="small" muted>
                     {price.unit === 'night' ? t('common.perNight') : t('common.perMonth')}
                   </Text>

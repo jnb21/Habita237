@@ -66,6 +66,6 @@ const styles = StyleSheet.create({
   multiline: { alignItems: 'flex-start', paddingVertical: spacing.sm },
   fieldError: { borderColor: colors.danger },
   prefix: { marginRight: spacing.sm },
-  input: { flex: 1, ...font.body, color: colors.text, paddingVertical: spacing.sm },
+  input: { flex: 1, ...font.body, color: colors.text, paddingVertical: spacing.sm, outlineWidth: 0 },
   inputMultiline: { minHeight: 110, textAlignVertical: 'top' },
 });

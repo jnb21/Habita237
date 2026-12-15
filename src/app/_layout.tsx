@@ -1,10 +1,8 @@
-import '@/lib/i18n';
-
 import { PersistQueryClientProvider } from '@tanstack/react-query-persist-client';
 import { DefaultTheme, Stack, ThemeProvider } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
@@ -77,6 +75,13 @@ function RootNavigator() {
   }, [userId, profile?.onboarded]);
 
   useNotificationRouting(signedIn && ready && !loading);
+
+  // Mount the navigator only once the saved session is known (the splash screen stays up
+  // meanwhile). Otherwise the guards would briefly treat a signed-in user as a visitor and
+  // bounce deep links (/chat/…, /publish) back to Home.
+  const [booted, setBooted] = useState(false);
+  if (!booted && !loading) setBooted(true);
+  if (!booted) return null;
 
   return (
     <Stack

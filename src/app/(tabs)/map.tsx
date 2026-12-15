@@ -36,7 +36,9 @@ export default function MapScreen() {
   const { data, isFetching } = useMapListings(bbox);
   const listings = useMemo(() => data ?? [], [data]);
 
-  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [pickedId, setSelectedId] = useState<string | null>(null);
+  // A selection that left the visible results is simply ignored.
+  const selectedId = pickedId && listings.some((l) => l.id === pickedId) ? pickedId : null;
   const mapRef = useRef<ListingsMapHandle>(null);
   const listRef = useRef<FlatList<ListingCard>>(null);
   const debounce = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -46,11 +48,6 @@ export default function MapScreen() {
     const next = { latitude: origin.lat, longitude: origin.lng, latitudeDelta: DELTA, longitudeDelta: DELTA };
     mapRef.current?.recenter(next);
   }, [origin.lat, origin.lng]);
-
-  // Keep the selection valid when the results change.
-  useEffect(() => {
-    if (selectedId && !listings.some((l) => l.id === selectedId)) setSelectedId(null);
-  }, [listings, selectedId]);
 
   const onRegionChangeComplete = (r: MapRegion) => {
     if (debounce.current) clearTimeout(debounce.current);

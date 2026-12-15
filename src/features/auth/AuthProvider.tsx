@@ -47,6 +47,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     queryFn: () => getProfile(userId!),
     enabled: !!userId,
     staleTime: 5 * 60_000,
+    // Offline cold start: don't hold the splash screen for long.
+    retry: 1,
   });
 
   const refreshProfile = useCallback(async () => {

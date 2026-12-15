@@ -224,7 +224,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.lg,
     height: 46,
   },
-  input: { flex: 1, ...font.body, color: colors.text, paddingVertical: 0 },
+  input: { flex: 1, ...font.body, color: colors.text, paddingVertical: 0, outlineWidth: 0 },
   content: { padding: spacing.lg, gap: spacing.xxl },
   block: { gap: spacing.md },
   blockHead: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },

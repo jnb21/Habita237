@@ -354,6 +354,7 @@ returns table (
   listing_id uuid,
   listing_title text,
   cover_path text,
+  property_type public.property_type,
   other_id uuid,
   other_name text,
   other_business_name text,
@@ -377,6 +378,7 @@ as $$
       select ph.path from public.listing_photos ph
       where ph.listing_id = l.id order by ph.position, ph.created_at limit 1
     ),
+    l.property_type,
     o.id,
     o.full_name,
     o.business_name,

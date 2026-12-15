@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { FlatList, StyleSheet, View } from 'react-native';
 
 import { SectionHeader } from '@/components/ui';
@@ -26,9 +27,10 @@ export function ListingCarousel({
   seeAllLabel?: string;
 }) {
   const { data, isPending } = useListingsSection(overrides);
+  const [now] = useState(Date.now);
   let items: ListingCardData[] = data ?? [];
   if (onlyRecent) {
-    items = items.filter((l) => l.published_at && Date.now() - new Date(l.published_at).getTime() < WEEK_MS);
+    items = items.filter((l) => l.published_at && now - new Date(l.published_at).getTime() < WEEK_MS);
   }
   // Empty rows are hidden: the home screen only shows what is worth scrolling.
   if (!isPending && items.length === 0) return null;
