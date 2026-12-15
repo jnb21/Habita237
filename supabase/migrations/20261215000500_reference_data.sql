@@ -1,0 +1,75 @@
+-- Cameroon cities and main neighbourhoods (quartiers).
+-- Coordinates are approximate centre points used for "near you" labels and default map pins;
+-- refine them (and add quartiers) from the admin side as the catalogue grows.
+
+insert into public.cities (id, name, region, lat, lng, sort_order) values
+  ('douala', 'Douala', 'Littoral', 4.0511, 9.7679, 1),
+  ('yaounde', 'Yaoundé', 'Centre', 3.8480, 11.5021, 2),
+  ('bafoussam', 'Bafoussam', 'Ouest', 5.4781, 10.4176, 10),
+  ('bamenda', 'Bamenda', 'Nord-Ouest', 5.9597, 10.1460, 10),
+  ('buea', 'Buea', 'Sud-Ouest', 4.1527, 9.2410, 10),
+  ('limbe', 'Limbe', 'Sud-Ouest', 4.0186, 9.2043, 10),
+  ('kribi', 'Kribi', 'Sud', 2.9395, 9.9100, 10),
+  ('garoua', 'Garoua', 'Nord', 9.3017, 13.3921, 20),
+  ('ngaoundere', 'Ngaoundéré', 'Adamaoua', 7.3277, 13.5847, 20),
+  ('maroua', 'Maroua', 'Extrême-Nord', 10.5913, 14.3159, 20),
+  ('bertoua', 'Bertoua', 'Est', 4.5774, 13.6846, 20),
+  ('ebolowa', 'Ebolowa', 'Sud', 2.9000, 11.1500, 20),
+  ('kumba', 'Kumba', 'Sud-Ouest', 4.6363, 9.4469, 20),
+  ('dschang', 'Dschang', 'Ouest', 5.4440, 10.0530, 20),
+  ('edea', 'Edéa', 'Littoral', 3.8000, 10.1333, 20),
+  ('nkongsamba', 'Nkongsamba', 'Littoral', 4.9547, 9.9404, 20)
+on conflict (id) do nothing;
+
+insert into public.neighbourhoods (city_id, name, lat, lng) values
+  -- Douala
+  ('douala', 'Akwa', 4.0483, 9.7000),
+  ('douala', 'Bonanjo', 4.0430, 9.6920),
+  ('douala', 'Bonapriso', 4.0330, 9.6990),
+  ('douala', 'Bali', 4.0400, 9.7050),
+  ('douala', 'Deïdo', 4.0640, 9.7060),
+  ('douala', 'Bonamoussadi', 4.0960, 9.7400),
+  ('douala', 'Makepe', 4.0830, 9.7500),
+  ('douala', 'Kotto', 4.0750, 9.7650),
+  ('douala', 'Logpom', 4.0870, 9.7680),
+  ('douala', 'Logbessou', 4.0950, 9.7900),
+  ('douala', 'Bonabéri', 4.0780, 9.6600),
+  ('douala', 'Ndokoti', 4.0450, 9.7380),
+  ('douala', 'Bépanda', 4.0620, 9.7230),
+  ('douala', 'Cité des Palmiers', 4.0700, 9.7480),
+  ('douala', 'Ndogbong', 4.0590, 9.7450),
+  ('douala', 'Village', 4.0300, 9.7600),
+  ('douala', 'Yassa', 4.0100, 9.8000),
+  ('douala', 'Japoma', 3.9970, 9.8100),
+  -- Yaoundé
+  ('yaounde', 'Centre-ville', 3.8667, 11.5167),
+  ('yaounde', 'Bastos', 3.8880, 11.5080),
+  ('yaounde', 'Golf', 3.8930, 11.4960),
+  ('yaounde', 'Nlongkak', 3.8790, 11.5180),
+  ('yaounde', 'Omnisport', 3.8840, 11.5410),
+  ('yaounde', 'Essos', 3.8730, 11.5330),
+  ('yaounde', 'Etoa-Meki', 3.8790, 11.5300),
+  ('yaounde', 'Mimboman', 3.8640, 11.5510),
+  ('yaounde', 'Mvog-Mbi', 3.8500, 11.5200),
+  ('yaounde', 'Mvan', 3.8270, 11.5250),
+  ('yaounde', 'Odza', 3.7880, 11.5440),
+  ('yaounde', 'Ngoa-Ekellé', 3.8580, 11.4990),
+  ('yaounde', 'Biyem-Assi', 3.8350, 11.4850),
+  ('yaounde', 'Mendong', 3.8290, 11.4720),
+  ('yaounde', 'Simbock', 3.8180, 11.4810),
+  ('yaounde', 'Emana', 3.9100, 11.5200),
+  ('yaounde', 'Santa Barbara', 3.9050, 11.5330),
+  -- Other cities
+  ('bafoussam', 'Tamdja', 5.4850, 10.4200),
+  ('bafoussam', 'Kouogouo', 5.4700, 10.4100),
+  ('bamenda', 'Up Station', 5.9400, 10.1600),
+  ('bamenda', 'Nkwen', 5.9800, 10.1800),
+  ('bamenda', 'Commercial Avenue', 5.9600, 10.1500),
+  ('buea', 'Molyko', 4.1500, 9.2900),
+  ('buea', 'Great Soppo', 4.1600, 9.2500),
+  ('buea', 'Bonduma', 4.1550, 9.2750),
+  ('limbe', 'Down Beach', 4.0130, 9.2100),
+  ('limbe', 'Mile 4', 4.0300, 9.1900),
+  ('kribi', 'Mpangou', 2.9600, 9.9150),
+  ('kribi', 'Ngoyè', 2.9250, 9.9100)
+on conflict (city_id, name) do nothing;
