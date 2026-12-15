@@ -322,13 +322,14 @@
       },
 
       // Configure one of the supported SMS providers: `twilio`, `twilio_verify`, `messagebird`, `textlocal`, `vonage`.
-      // Local placeholder so the phone provider starts; real credentials live only in the hosted project.
+      // LOCAL PLACEHOLDERS so the phone provider starts (local sign-in uses the test numbers above).
+      // Configure the real SMS provider in the hosted project's dashboard (Authentication > Sign In / Providers > Phone),
+      // and never commit a real auth token here.
       "twilio": {
         "enabled": true,
         "account_sid": "ACdev-placeholder",
         "message_service_sid": "MGdev-placeholder",
-        // DO NOT commit your Twilio auth token to git. Use environment variable substitution instead:
-        "auth_token": "env(SUPABASE_AUTH_SMS_TWILIO_AUTH_TOKEN)"
+        "auth_token": "local-dev-placeholder"
       }
     },
 

@@ -1,4 +1,3 @@
-/// <reference types="node" />
 /**
  * Import existing hotels as curated listings from a CSV file you compiled yourself
  * (by hand, or from each hotel's own public information — not scraped from booking sites).
@@ -17,47 +16,10 @@ import { readFileSync } from 'node:fs';
 import { createClient } from '@supabase/supabase-js';
 
 import { toE164 } from '../src/lib/phone.ts';
+import { parseCsv } from './lib/csv.ts';
 import type { Database } from '../src/types/database.ts';
 
-type Row = Record<string, string>;
 type PropertyType = Database['public']['Enums']['property_type'];
-
-/** Minimal RFC 4180 CSV parser: quoted fields, "" escapes, commas and newlines inside quotes. */
-export function parseCsv(text: string): Row[] {
-  const records: string[][] = [];
-  let field = '';
-  let record: string[] = [];
-  let quoted = false;
-  const src = text.replace(/^﻿/, '');
-  for (let i = 0; i < src.length; i++) {
-    const ch = src[i];
-    if (quoted) {
-      if (ch === '"' && src[i + 1] === '"') {
-        field += '"';
-        i++;
-      } else if (ch === '"') quoted = false;
-      else field += ch;
-    } else if (ch === '"') quoted = true;
-    else if (ch === ',') {
-      record.push(field);
-      field = '';
-    } else if (ch === '\n' || ch === '\r') {
-      if (ch === '\r' && src[i + 1] === '\n') i++;
-      record.push(field);
-      records.push(record);
-      record = [];
-      field = '';
-    } else field += ch;
-  }
-  if (field || record.length) {
-    record.push(field);
-    records.push(record);
-  }
-  const [header, ...rows] = records.filter((r) => r.some((c) => c.trim()));
-  if (!header) return [];
-  const keys = header.map((h) => h.trim().toLowerCase());
-  return rows.map((r) => Object.fromEntries(keys.map((k, i) => [k, (r[i] ?? '').trim()])));
-}
 
 const fold = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
 
