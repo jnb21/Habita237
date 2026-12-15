@@ -146,7 +146,8 @@ export function toListingInput(
     stay_types: v.stay_types,
     price_night: hasShort(v) ? parseAmount(v.price_night) : null,
     price_month: monthly ? parseAmount(v.price_month) : null,
-    advance_months: monthly && v.advance_months !== '' ? Math.min(24, parseInt(v.advance_months, 10) || 0) : null,
+    advance_months:
+      monthly && v.advance_months !== '' ? Math.min(24, parseInt(v.advance_months, 10) || 0) : null,
     deposit_amount: monthly ? parseAmount(v.deposit_amount) : null,
     bedrooms: v.bedrooms,
     bathrooms: v.bathrooms,

@@ -1,6 +1,8 @@
 import Constants from 'expo-constants';
 import * as Device from 'expo-device';
 import * as Notifications from 'expo-notifications';
+import { router, type Href } from 'expo-router';
+import { useEffect } from 'react';
 import { Platform } from 'react-native';
 
 import { supabase } from '@/lib/supabase';
@@ -41,4 +43,21 @@ export async function registerForPushNotifications(userId: string) {
   } catch {
     // Push is a nice-to-have: never block the app on it.
   }
+}
+
+/** Tapping a message notification opens its chat (`data.url` is set by the notify-new-message function). */
+export function useNotificationRouting(enabled: boolean) {
+  useEffect(() => {
+    if (!enabled || Platform.OS === 'web') return;
+    const open = (response: Notifications.NotificationResponse | null) => {
+      const url = response?.notification.request.content.data?.url;
+      if (typeof url === 'string' && url.startsWith('/chat/')) {
+        router.push(url as Href);
+      }
+    };
+    // Cold start: the app was opened by tapping a notification.
+    open(Notifications.getLastNotificationResponse());
+    const subscription = Notifications.addNotificationResponseReceivedListener(open);
+    return () => subscription.remove();
+  }, [enabled]);
 }

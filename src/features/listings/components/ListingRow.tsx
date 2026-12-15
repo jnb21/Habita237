@@ -19,7 +19,12 @@ export function ListingRow({ listing, onPress }: { listing: ListingCard; onPress
       accessibilityRole="button"
       onPress={onPress ?? (() => router.push(`/listing/${listing.id}`))}
       style={({ pressed }) => [styles.row, pressed && { opacity: 0.7 }]}>
-      <ListingImage path={listing.cover_path} propertyType={listing.property_type} style={styles.thumb} iconSize={22} />
+      <ListingImage
+        path={listing.cover_path}
+        propertyType={listing.property_type}
+        style={styles.thumb}
+        iconSize={22}
+      />
       <View style={styles.body}>
         <Text variant="bodyStrong" numberOfLines={1}>
           {listing.title}

@@ -10,7 +10,7 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { AuthProvider, useAuth } from '@/features/auth/AuthProvider';
-import { registerForPushNotifications } from '@/features/notifications/registerPush';
+import { registerForPushNotifications, useNotificationRouting } from '@/features/notifications/registerPush';
 import { restoreLanguage } from '@/lib/i18n';
 import { queryClient, queryPersister } from '@/lib/queryClient';
 import { colors } from '@/theme';
@@ -19,7 +19,12 @@ SplashScreen.preventAutoHideAsync().catch(() => {});
 
 const navTheme = {
   ...DefaultTheme,
-  colors: { ...DefaultTheme.colors, primary: colors.brand, background: colors.background, card: colors.background },
+  colors: {
+    ...DefaultTheme.colors,
+    primary: colors.brand,
+    background: colors.background,
+    card: colors.background,
+  },
 };
 
 /** Only browsing data is cached on the phone (not chats or private data). */
@@ -70,6 +75,8 @@ function RootNavigator() {
   useEffect(() => {
     if (userId && profile?.onboarded) registerForPushNotifications(userId);
   }, [userId, profile?.onboarded]);
+
+  useNotificationRouting(signedIn && ready && !loading);
 
   return (
     <Stack

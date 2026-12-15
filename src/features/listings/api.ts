@@ -18,7 +18,9 @@ export async function getListingDetail(id: string): Promise<ListingDetail | null
   return (data as unknown as ListingDetail | null) ?? null;
 }
 
-export async function getListingContact(id: string): Promise<{ phone: string | null; whatsapp: string | null }> {
+export async function getListingContact(
+  id: string,
+): Promise<{ phone: string | null; whatsapp: string | null }> {
   const { data, error } = await supabase.rpc('get_listing_contact', { p_listing_id: id });
   if (error) throw error;
   return data?.[0] ?? { phone: null, whatsapp: null };
@@ -26,7 +28,15 @@ export async function getListingContact(id: string): Promise<{ phone: string | n
 
 export type MyListing = Pick<
   Database['public']['Tables']['listings']['Row'],
-  'id' | 'title' | 'status' | 'property_type' | 'stay_types' | 'price_night' | 'price_month' | 'updated_at' | 'city_id'
+  | 'id'
+  | 'title'
+  | 'status'
+  | 'property_type'
+  | 'stay_types'
+  | 'price_night'
+  | 'price_month'
+  | 'updated_at'
+  | 'city_id'
 > & { cover_path: string | null; city_name: string | null };
 
 export async function getMyListings(userId: string): Promise<MyListing[]> {
@@ -116,9 +126,7 @@ export async function compressPhoto(uri: string): Promise<string> {
   return result.uri;
 }
 
-export type PhotoDraft =
-  | { kind: 'existing'; id: string; path: string }
-  | { kind: 'new'; uri: string };
+export type PhotoDraft = { kind: 'existing'; id: string; path: string } | { kind: 'new'; uri: string };
 
 /**
  * Make the listing's photos match `photos` (order = position): uploads new ones,
@@ -139,7 +147,13 @@ export async function syncListingPhotos(
   const keepIds = new Set(photos.filter((p) => p.kind === 'existing').map((p) => (p as { id: string }).id));
   const removed = (current ?? []).filter((p) => !keepIds.has(p.id));
   if (removed.length) {
-    await supabase.from('listing_photos').delete().in('id', removed.map((p) => p.id));
+    await supabase
+      .from('listing_photos')
+      .delete()
+      .in(
+        'id',
+        removed.map((p) => p.id),
+      );
     const paths = removed.map((p) => p.path).filter((p) => !p.startsWith('http'));
     if (paths.length) await supabase.storage.from(LISTING_PHOTOS_BUCKET).remove(paths);
   }
@@ -160,14 +174,20 @@ export async function syncListingPhotos(
       .from(LISTING_PHOTOS_BUCKET)
       .upload(path, body, { contentType: 'image/jpeg', upsert: false });
     if (upErr) throw upErr;
-    const { error: insErr } = await supabase.from('listing_photos').insert({ listing_id: listingId, path, position });
+    const { error: insErr } = await supabase
+      .from('listing_photos')
+      .insert({ listing_id: listingId, path, position });
     if (insErr) throw insErr;
     done += 1;
     onProgress?.(done, newOnes.length);
   }
 }
 
-export async function reportListing(listingId: string, reason: Database['public']['Enums']['report_reason'], details: string) {
+export async function reportListing(
+  listingId: string,
+  reason: Database['public']['Enums']['report_reason'],
+  details: string,
+) {
   const { error } = await supabase
     .from('reports')
     .insert({ listing_id: listingId, reason, details: details.trim() || null });

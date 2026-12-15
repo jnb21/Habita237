@@ -78,7 +78,12 @@ export default function PublishRoute() {
         {detail.isLoading ? (
           <ActivityIndicator color={colors.brand} />
         ) : (
-          <EmptyState icon="alert-circle-outline" title={t('listing.notFound')} actionLabel={t('common.close')} onAction={() => router.back()} />
+          <EmptyState
+            icon="alert-circle-outline"
+            title={t('listing.notFound')}
+            actionLabel={t('common.close')}
+            onAction={() => router.back()}
+          />
         )}
       </SafeAreaView>
     );
@@ -190,7 +195,8 @@ function PublishForm({
     }
   };
 
-  const title = curated && !editing ? t('admin.addHotel') : editing ? t('publish.editTitle') : t('publish.newTitle');
+  const title =
+    curated && !editing ? t('admin.addHotel') : editing ? t('publish.editTitle') : t('publish.newTitle');
   const stepTitles: Record<PublishStep, string> = {
     type: t('publish.stepType'),
     location: t('publish.stepLocation'),
@@ -276,7 +282,12 @@ function PublishForm({
           ) : (
             <>
               {stepIndex > 0 ? (
-                <Button title={t('common.back')} variant="outline" onPress={() => goTo(stepIndex - 1)} style={styles.flex} />
+                <Button
+                  title={t('common.back')}
+                  variant="outline"
+                  onPress={() => goTo(stepIndex - 1)}
+                  style={styles.flex}
+                />
               ) : null}
               <Button title={t('common.next')} onPress={next} style={styles.flex} testID="publish-next" />
             </>
@@ -291,7 +302,11 @@ function CloseBar({ title, onClose }: { title: string; onClose?: () => void }) {
   const { t } = useTranslation();
   return (
     <View style={styles.closeBar}>
-      <IconButton name="close" accessibilityLabel={t('common.close')} onPress={onClose ?? (() => router.back())} />
+      <IconButton
+        name="close"
+        accessibilityLabel={t('common.close')}
+        onPress={onClose ?? (() => router.back())}
+      />
       <Text variant="bodyStrong" numberOfLines={1} style={styles.closeTitle}>
         {title}
       </Text>
@@ -325,17 +340,19 @@ function TypeStep({ values, set, errors, curated }: StepProps & { curated: boole
       <View style={styles.section}>
         <Text variant="subheading">{t('publish.propertyType')}</Text>
         <View style={styles.grid}>
-          {PROPERTY_TYPES.filter((p) => !curated || p.value === 'hotel' || p.value === 'guesthouse').map((p) => (
-            <OptionCard
-              key={p.value}
-              compact
-              icon={p.icon}
-              label={t(`propertyType.${p.value}`)}
-              selected={values.property_type === p.value}
-              onPress={() => set({ property_type: p.value })}
-              testID={`type-${p.value}`}
-            />
-          ))}
+          {PROPERTY_TYPES.filter((p) => !curated || p.value === 'hotel' || p.value === 'guesthouse').map(
+            (p) => (
+              <OptionCard
+                key={p.value}
+                compact
+                icon={p.icon}
+                label={t(`propertyType.${p.value}`)}
+                selected={values.property_type === p.value}
+                onPress={() => set({ property_type: p.value })}
+                testID={`type-${p.value}`}
+              />
+            ),
+          )}
         </View>
         <FieldError message={err('property_type')} />
       </View>
@@ -406,7 +423,12 @@ function LocationStep({ values, set, errors }: StepProps) {
         <Text variant="subheading">{t('publish.city')}</Text>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips}>
           {(cities.data ?? []).map((c) => (
-            <Chip key={c.id} label={c.name} selected={values.city_id === c.id} onPress={() => pickCity(c.id)} />
+            <Chip
+              key={c.id}
+              label={c.name}
+              selected={values.city_id === c.id}
+              onPress={() => pickCity(c.id)}
+            />
           ))}
         </ScrollView>
         <FieldError message={err('city_id')} />
@@ -493,7 +515,9 @@ function PriceStep({ values, set, errors }: StepProps) {
                   key={n}
                   label={String(n)}
                   selected={values.advance_months === String(n)}
-                  onPress={() => set({ advance_months: values.advance_months === String(n) ? '' : String(n) })}
+                  onPress={() =>
+                    set({ advance_months: values.advance_months === String(n) ? '' : String(n) })
+                  }
                 />
               ))}
             </View>
@@ -525,7 +549,9 @@ function DetailsStep({ values, set, errors, curated }: StepProps & { curated: bo
   const err = useErrorText(errors);
   const toggleAmenity = (a: string) =>
     set({
-      amenities: values.amenities.includes(a) ? values.amenities.filter((x) => x !== a) : [...values.amenities, a],
+      amenities: values.amenities.includes(a)
+        ? values.amenities.filter((x) => x !== a)
+        : [...values.amenities, a],
     });
 
   return (
@@ -661,8 +687,20 @@ function PhotosStep({ values, set, errors }: StepProps) {
       <FieldError message={err('photos')} />
       {remaining > 0 ? (
         <View style={styles.footerRow}>
-          <Button title={t('publish.addPhotos')} icon="images-outline" variant="secondary" onPress={() => add('library')} style={styles.flex} />
-          <Button title={t('publish.takePhoto')} icon="camera-outline" variant="secondary" onPress={() => add('camera')} style={styles.flex} />
+          <Button
+            title={t('publish.addPhotos')}
+            icon="images-outline"
+            variant="secondary"
+            onPress={() => add('library')}
+            style={styles.flex}
+          />
+          <Button
+            title={t('publish.takePhoto')}
+            icon="camera-outline"
+            variant="secondary"
+            onPress={() => add('camera')}
+            style={styles.flex}
+          />
         </View>
       ) : null}
     </>
@@ -684,7 +722,12 @@ function PhotoTile({
   const uri = useMemo(() => (photo.kind === 'new' ? photo.uri : publicPhotoUrl(photo.path)), [photo]);
   return (
     <View style={styles.tile}>
-      <Image source={uri ? { uri } : undefined} style={StyleSheet.absoluteFill} contentFit="cover" transition={150} />
+      <Image
+        source={uri ? { uri } : undefined}
+        style={StyleSheet.absoluteFill}
+        contentFit="cover"
+        transition={150}
+      />
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={t('publish.removePhoto')}

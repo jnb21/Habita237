@@ -3,7 +3,14 @@ import { StyleSheet, View } from 'react-native';
 import { Icon, Text } from '@/components/ui';
 import { colors, radius, spacing } from '@/theme';
 
-export function PinPicker({ lat, lng }: { lat: number; lng: number; onChange: (lat: number, lng: number) => void }) {
+export function PinPicker({
+  lat,
+  lng,
+}: {
+  lat: number;
+  lng: number;
+  onChange: (lat: number, lng: number) => void;
+}) {
   return (
     <View style={styles.wrap}>
       <Icon name="location" size={36} color={colors.brand} />

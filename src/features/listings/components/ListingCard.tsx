@@ -30,7 +30,11 @@ export const ListingCard = memo(function ListingCard({ listing, layout = 'full',
   const place = [listing.neighbourhood_name, listing.city_name].filter(Boolean).join(', ');
   const distance = listing.distance_m != null ? formatDistance(listing.distance_m, lang) : null;
   const imageStyle =
-    layout === 'carousel' ? styles.imageCarousel : layout === 'compact' ? styles.imageCompact : styles.imageFull;
+    layout === 'carousel'
+      ? styles.imageCarousel
+      : layout === 'compact'
+        ? styles.imageCompact
+        : styles.imageFull;
 
   return (
     <Pressable
@@ -38,11 +42,16 @@ export const ListingCard = memo(function ListingCard({ listing, layout = 'full',
       accessibilityRole="button"
       accessibilityLabel={listing.title}
       onPress={open}
-      style={({ pressed }) => [layout === 'carousel' ? styles.carousel : styles.full, pressed && styles.pressed]}>
+      style={({ pressed }) => [
+        layout === 'carousel' ? styles.carousel : styles.full,
+        pressed && styles.pressed,
+      ]}>
       <View>
         <ListingImage path={listing.cover_path} propertyType={listing.property_type} style={imageStyle} />
         <View style={styles.badges}>
-          {listing.is_curated ? <Badge label={t(`propertyType.${listing.property_type}`)} tone="dark" icon="key" /> : null}
+          {listing.is_curated ? (
+            <Badge label={t(`propertyType.${listing.property_type}`)} tone="dark" icon="key" />
+          ) : null}
           {showsVerifiedBadge(listing) ? <VerifiedBadge label={t('common.verified')} /> : null}
           {isNew ? <Badge label={t('common.new')} tone="accent" /> : null}
         </View>

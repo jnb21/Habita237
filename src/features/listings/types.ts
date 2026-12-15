@@ -112,11 +112,14 @@ export const PLACEHOLDER_COLORS: Record<PropertyType, [string, string]> = {
 };
 
 /** Price shown on a card: per night for short stays, otherwise per month. */
-export function primaryPrice(l: {
-  price_night: number | null;
-  price_month: number | null;
-  stay_types: StayType[];
-}, prefer?: 'night' | 'month' | null): { amount: number; unit: 'night' | 'month' } | null {
+export function primaryPrice(
+  l: {
+    price_night: number | null;
+    price_month: number | null;
+    stay_types: StayType[];
+  },
+  prefer?: 'night' | 'month' | null,
+): { amount: number; unit: 'night' | 'month' } | null {
   if (prefer === 'night' && l.price_night) return { amount: l.price_night, unit: 'night' };
   if (prefer === 'month' && l.price_month) return { amount: l.price_month, unit: 'month' };
   const isShortOnly = l.stay_types.length === 1 && l.stay_types[0] === 'short';

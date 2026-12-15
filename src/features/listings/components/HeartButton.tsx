@@ -21,7 +21,11 @@ export function HeartButton({ listingId, size = 34 }: { listingId: string; size?
         { width: size, height: size, borderRadius: size / 2 },
         pressed && { transform: [{ scale: 0.9 }] },
       ]}>
-      <Icon name={saved ? 'heart' : 'heart-outline'} size={size * 0.56} color={saved ? colors.danger : colors.text} />
+      <Icon
+        name={saved ? 'heart' : 'heart-outline'}
+        size={size * 0.56}
+        color={saved ? colors.danger : colors.text}
+      />
     </Pressable>
   );
 }

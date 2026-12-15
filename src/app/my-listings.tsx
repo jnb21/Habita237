@@ -1,17 +1,21 @@
 import { router, Stack } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, Alert, FlatList, Pressable, RefreshControl, StyleSheet, View } from 'react-native';
+import {
+  ActivityIndicator,
+  Alert,
+  FlatList,
+  Pressable,
+  RefreshControl,
+  StyleSheet,
+  View,
+} from 'react-native';
 
 import { Badge, Button, EmptyState, IconButton, Text } from '@/components/ui';
 import { useAuth } from '@/features/auth/AuthProvider';
 import type { MyListing } from '@/features/listings/api';
 import { ListingImage } from '@/features/listings/components/ListingImage';
 import { PriceText } from '@/features/listings/components/PriceText';
-import {
-  useDeleteListingMutation,
-  useListingStatusMutation,
-  useMyListings,
-} from '@/features/listings/hooks';
+import { useDeleteListingMutation, useListingStatusMutation, useMyListings } from '@/features/listings/hooks';
 import type { ListingStatus } from '@/features/listings/types';
 import { colors, radius, spacing } from '@/theme';
 
@@ -101,7 +105,12 @@ function MyListingItem({ listing }: { listing: MyListing }) {
         accessibilityRole="button"
         onPress={() => router.push({ pathname: '/listing/[id]', params: { id: listing.id } })}
         style={styles.row}>
-        <ListingImage path={listing.cover_path} propertyType={listing.property_type} style={styles.thumb} iconSize={24} />
+        <ListingImage
+          path={listing.cover_path}
+          propertyType={listing.property_type}
+          style={styles.thumb}
+          iconSize={24}
+        />
         <View style={styles.body}>
           <Badge label={t(`myListings.status.${listing.status}`)} tone={STATUS_TONE[listing.status]} />
           <Text variant="bodyStrong" numberOfLines={2}>
@@ -133,7 +142,12 @@ function MyListingItem({ listing }: { listing: MyListing }) {
             disabled={busy}
           />
         ) : null}
-        <IconButton name="trash-outline" color={colors.danger} accessibilityLabel={t('common.delete')} onPress={confirmDelete} />
+        <IconButton
+          name="trash-outline"
+          color={colors.danger}
+          accessibilityLabel={t('common.delete')}
+          onPress={confirmDelete}
+        />
       </View>
     </View>
   );
