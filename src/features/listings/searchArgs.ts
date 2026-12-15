@@ -43,6 +43,15 @@ export type SearchOverrides = {
 };
 
 /**
+ * Rounds a coordinate to 3 decimals (about 110 m). Each GPS fix lands a few metres from the last one;
+ * without rounding every fix would be a new cache key, and Home would show skeletons instead of the
+ * results saved on the phone. Distances shown on cards move by at most about 80 m.
+ */
+export function roundCoord(value: number | undefined): number | undefined {
+  return value === undefined ? undefined : Math.round(value * 1000) / 1000;
+}
+
+/**
  * Turns the UI filters + where the user is into RPC arguments.
  * Undefined values are dropped so the RPC defaults apply (and cache keys stay stable).
  */
@@ -57,8 +66,8 @@ export function buildSearchArgs(
   const query = filters.query.trim();
 
   const args: SearchArgs = {
-    p_lat: origin?.lat,
-    p_lng: origin?.lng,
+    p_lat: roundCoord(origin?.lat),
+    p_lng: roundCoord(origin?.lng),
     p_radius_m: overrides.radiusM,
     p_min_lat: overrides.bbox?.minLat,
     p_min_lng: overrides.bbox?.minLng,

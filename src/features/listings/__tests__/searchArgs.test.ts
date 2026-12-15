@@ -5,8 +5,13 @@ import { buildSearchArgs } from '../searchArgs';
 const akwa = { lat: 4.0511, lng: 9.7004 };
 
 describe('buildSearchArgs', () => {
-  it('sends only the location when no filter is set', () => {
-    expect(buildSearchArgs(emptyFilters, akwa)).toEqual({ p_lat: 4.0511, p_lng: 9.7004 });
+  it('sends only the location, rounded to about 110 m, when no filter is set', () => {
+    expect(buildSearchArgs(emptyFilters, akwa)).toEqual({ p_lat: 4.051, p_lng: 9.7 });
+  });
+
+  it('keeps the same cache key when GPS moves a few metres', () => {
+    const fewMetresAway = { lat: 4.05112, lng: 9.70046 };
+    expect(buildSearchArgs(emptyFilters, fewMetresAway)).toEqual(buildSearchArgs(emptyFilters, akwa));
   });
 
   it('"Per night" means short stays priced per night', () => {

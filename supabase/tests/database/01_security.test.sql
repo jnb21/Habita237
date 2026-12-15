@@ -2,7 +2,7 @@
 -- Uses the demo users from supabase/seed.sql:
 --   ...0001 admin, ...0002 Marie (verified agency), ...0003 Paul (seeker), ...0004 Jean (owner)
 begin;
-select plan(29);
+select plan(30);
 
 -- ---------------------------------------------------------------------------
 -- Visitors (anon)
@@ -14,6 +14,9 @@ select is((select count(*)::int from public.listings where status = 'draft'), 0,
   'visitors never see draft listings');
 select ok((select count(*) from public.search_listings()) >= 15,
   'visitors can search published listings');
+-- search_listings is security definer (RLS does not apply inside), so its own status filter is the guard.
+select is((select count(*)::int from public.search_listings(p_query => 'Brouillon')), 0,
+  'search never returns draft listings');
 select is((select count(*)::int from public.profiles), 0,
   'visitors cannot read profiles (phone numbers)');
 select throws_ok($$ select * from public.get_listing_contact(
